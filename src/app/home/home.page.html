@@ -1,20 +1,83 @@
+<!-- home.page.html -->
+
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <div style="display: flex; flex-direction: column; padding: 8px 0 12px 16px;">
+      <ion-title style="font-weight: 800; font-size: 2.2em; text-transform: capitalize; margin: 0;">
+        Today
+      </ion-title>
+      <div style="font-size: 1em; font-weight: 500; color: gray;">
+        {{ today | date:'fullDate' }}
+      </div>
+    </div>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Today</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card *ngFor="let item of todoList" class="ion-margin">
+
+    <ion-card-header>
+      <ion-card-subtitle
+        [style.color]="
+          item.itemPriority === 'Alta' ? 'red' :
+          item.itemPriority === 'Baja' ? 'green' :
+          'orange'
+        "
+      >
+        {{ item.itemCategory }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content style="display: flex; align-items: center; justify-content: space-between;">
+
+      <div style="display: flex; flex-direction: column;">
+        <div>{{ item.itemName }}</div>
+        <ion-label style="font-size: 0.9em; color: gray; margin-top: 4px;">
+          {{ item.itemDate | date:'fullDate' }}
+        </ion-label>
+      </div>
+
+      <ion-icon
+        name="ellipse"
+        size="small"
+        [color]="
+          item.itemPriority === 'Alta' ? 'danger' :
+          item.itemPriority === 'Baja' ? 'success' :
+          'warning'
+        ">
+      </ion-icon>
+
+    </ion-card-content>
+
+    <!-- ICONOS CON NOMBRES -->
+    <ion-item lines="none">
+      <ion-buttons slot="end" style="display: flex; gap: 10px;">
+
+        <ion-button fill="clear">
+          <ion-icon name="share-outline"></ion-icon>
+          <ion-label style="margin-left: 5px; color: black;">Compartir</ion-label>
+        </ion-button>
+
+        <ion-button fill="clear">
+          <ion-icon name="create-outline"></ion-icon>
+          <ion-label style="margin-left: 5px; color: black;">Editar</ion-label>
+        </ion-button>
+
+        <ion-button fill="clear">
+          <ion-icon name="trash-outline" color="danger"></ion-icon>
+          <ion-label style="margin-left: 5px; color: black;">Borrar</ion-label>
+        </ion-button>
+
+      </ion-buttons>
+    </ion-item>
+
+  </ion-card>
+
 </ion-content>
